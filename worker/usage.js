@@ -39,8 +39,8 @@ export async function getQuota(env) {
     const durable = await graphql(env.CF_ANALYTICS_TOKEN, `
       query($accountTag: String!, $date: String!, $scriptName: String!) {
         viewer { accounts(filter: { accountTag: $accountTag }) {
-          durableObjectsInvocationsAdaptiveGroups(limit: 1000, filter: { date: $date, scriptName: $scriptName }) { sum { requests } }
-          durableObjectsPeriodicGroups(limit: 1000, filter: { date: $date, scriptName: $scriptName }) { sum { cpuTime } }
+          durableObjectsInvocationsAdaptiveGroups(limit: 1000, filter: { date: $date }) { sum { requests } }
+          durableObjectsPeriodicGroups(limit: 1000, filter: { date: $date }) { sum { cpuTime } }
         } }
       }
     `, { accountTag: env.CF_ACCOUNT_ID, date: dayStart.toISOString().slice(0, 10), scriptName: env.WORKER_NAME || 'message-push-worker' })
