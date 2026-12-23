@@ -1,5 +1,5 @@
 {
-  "name": "message-push-render",
+  "name": "message-push-worker",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,10 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js"
+    "check": "node --check src/server.js",
+    "check:worker": "node --check worker/index.js && node --check worker/hub.js",
+    "dev:worker": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "dependencies": {
     "ws": "^8.23.4"

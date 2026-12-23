@@ -1,0 +1,23 @@
+name = "message-push-worker"
+main = "worker/index.js"
+compatibility_date = "2026-12-23"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://message-push-web.pages.dev"
+DAILY_OUTBOUND_BYTES = "52428800"
+MAX_CONNECTIONS = "100"
+BROADCAST_ENABLED = "false"
+WORKER_NAME = "message-push-worker"
+
+[durable_objects]
+bindings = [
+  { name = "HUB", class_name = "MessageHub" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MessageHub"]
+
+[observability]
+enabled = true
