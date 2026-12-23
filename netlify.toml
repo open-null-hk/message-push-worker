@@ -1,0 +1,10 @@
+[build]
+  command = "npm ci"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[server]
+  path = "/*"
+  size = "small"
