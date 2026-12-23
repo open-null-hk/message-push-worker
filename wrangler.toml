@@ -9,6 +9,7 @@ DAILY_OUTBOUND_BYTES = "52428800"
 MAX_CONNECTIONS = "100"
 BROADCAST_ENABLED = "false"
 WORKER_NAME = "message-push-worker"
+CF_ACCOUNT_ID = "21589e7fb04906bfcba2b18fbb2ca80c"
 
 [durable_objects]
 bindings = [

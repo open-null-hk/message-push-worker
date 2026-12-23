@@ -1,20 +1,14 @@
 {
   "name": "message-push-worker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "start": "node src/server.js",
-    "dev": "node --watch src/server.js",
-    "check": "node --check src/server.js",
-    "check:worker": "node --check worker/index.js && node --check worker/hub.js",
-    "dev:worker": "wrangler dev",
+    "dev": "wrangler dev",
+    "check": "node --check worker/index.js && node --check worker/hub.js",
     "deploy": "wrangler deploy"
-  },
-  "dependencies": {
-    "ws": "^8.23.4"
   }
 }
