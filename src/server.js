@@ -4,7 +4,6 @@ import { createDeviceRegistry } from './devices.js'
 import { MessageHub, ReceiptStatus } from './hub.js'
 import { decodeVarint, encodeVarint } from './protocol.js'
 import { ByteBudget, RateLimiter } from './rate-limit.js'
-import { RenderUsage } from './render-usage.js'
 
 const port = Number(process.env.PORT || 3000)
 const allowedOrigins = new Set((process.env.ALLOWED_ORIGINS || 'http://localhost:5173,http://127.0.0.1:5173').split(',').map((value) => value.trim()))
@@ -14,7 +13,6 @@ const registry = createDeviceRegistry(Buffer.from(process.env.DEVICE_MASTER_KEY 
 const limiter = new RateLimiter()
 const byteBudget = new ByteBudget(Number(process.env.DAILY_OUTBOUND_BYTES || 50 * 1024 * 1024))
 const hub = new MessageHub({ registry, byteBudget, maxConnections: Number(process.env.MAX_CONNECTIONS || 100), broadcastEnabled })
-const usage = new RenderUsage({ apiKey: process.env.RENDER_API_KEY, serviceId: process.env.RENDER_SERVICE_ID })
 
 function clientIp(req) {
   return req.headers['x-forwarded-for']?.split(',')[0].trim() || req.socket.remoteAddress || 'unknown'
@@ -120,8 +118,7 @@ async function handleRequest(req, res) {
     sendJson(req, res, 200, {
       service: { status: 'ok', version: '0.1.0', time: new Date().toISOString() },
       stats: hub.getStats(),
-      bandwidth: await usage.get(),
-      instanceHours: { available: false, source: 'Render Dashboard' },
+      serverCredits: { monthly: 300, estimatedPersistentHours: 100, source: 'Netlify Dashboard' },
     })
     return
   }
